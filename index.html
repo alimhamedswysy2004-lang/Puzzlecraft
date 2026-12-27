@@ -1,1 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="cobalt" data-contrast="normal" data-font-size="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuzzleCraft — منصة الألغاز الذهنية والمنطقية</title>
+  <meta name="description" content="منصة ويب تفاعلية متكاملة لتوليد وحل الألعاب الذهنية والمنطقية داخل المتصفح: السودوكو، مطابقة الذاكرة، المتاهات الذكية، مع منشئ الألغاز المخصصة وحفظ التقدم محلياً.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='3' y='3' width='13' height='13' rx='3.5' fill='%231D4ED8'/%3E%3Crect x='20' y='3' width='13' height='13' rx='3.5' fill='%231D4ED8' opacity='0.35'/%3E%3Crect x='3' y='20' width='13' height='13' rx='3.5' fill='%231D4ED8' opacity='0.65'/%3E%3Cpath d='M26.5 20V33M20 26.5H33' stroke='%231D4ED8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header id="appHeader" class="app-header">
+      <div class="header-inner">
+        <button id="brandHomeBtn" class="brand-btn" type="button" aria-label="العودة إلى ساحة اللعب">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="13" height="13" rx="3.5" fill="currentColor"/>
+              <rect x="20" y="3" width="13" height="13" rx="3.5" fill="currentColor" opacity="0.32"/>
+              <rect x="3" y="20" width="13" height="13" rx="3.5" fill="currentColor" opacity="0.62"/>
+              <path d="M26.5 20V33M20 26.5H33" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-title">PuzzleCraft</span>
+            <span class="brand-subtitle">منصة الألغاز الذهنية والمنطقية</span>
+          </span>
+        </button>
 
+        <nav class="primary-nav" aria-label="التنقل الرئيسي">
+          <button id="navPlayBtn" class="nav-tab is-active" type="button" data-view="play">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/>
+            </svg>
+            <span>الألعاب</span>
+          </button>
+          <button id="navCreatorBtn" class="nav-tab" type="button" data-view="creator">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>مُنشئ الألغاز</span>
+          </button>
+          <button id="navStatsBtn" class="nav-tab" type="button" data-view="stats">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M4 22h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>الإحصائيات والأوسمة</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="openScorecardBtn" class="header-action-btn" type="button" title="تصدير بطاقة النتيجة">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span class="action-label">بطاقة النتيجة</span>
+          </button>
+          <button id="appearanceBtn" class="header-action-btn" type="button" title="تخصيص الألوان وإمكانية الوصول">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+              <circle cx="9.5" cy="9.5" r="1.25" fill="currentColor"/>
+              <circle cx="14.5" cy="9.5" r="1.25" fill="currentColor"/>
+              <circle cx="15" cy="14.5" r="1.25" fill="currentColor"/>
+              <path d="M9 14.5a3.5 3.5 0 0 0 3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span class="action-label">المظهر</span>
+          </button>
+          <button id="themeToggleBtn" class="icon-only-btn" type="button" aria-label="التبديل بين الوضع النهاري والليلي" title="الوضع النهاري / الليلي">
+            <svg id="themeSunIcon" class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <svg id="themeMoonIcon" class="icon-svg is-hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- ==================== VIEW 1: PLAY ARENA ==================== -->
+      <section id="viewPlay" class="view-section is-active" data-view-panel="play" aria-labelledby="playHeading">
+        <div class="arena-intro">
+          <div class="intro-copy">
+            <h1 id="playHeading" class="page-heading">ساحة الألغاز التفاعلية</h1>
+            <p class="page-lead">اختر لعبتك، خصّص مستوى الصعوبة، وتابع وقتك ودقتك مع حفظ تلقائي لتقدّمك في المتصفح.</p>
+          </div>
+          <div class="game-switcher" role="tablist" aria-label="اختيار اللعبة">
+            <button id="gameTabSudoku" class="game-tab is-active" type="button" role="tab" aria-selected="true" data-game="sudoku">
+              <span class="game-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <span class="game-tab-text">
+                <strong>السودوكو</strong>
+                <small>Sudoku</small>
+              </span>
+              <span id="resumeBadgeSudoku" class="resume-pill is-hidden">قيد اللعب</span>
+            </button>
+
+            <button id="gameTabMemory" class="game-tab" type="button" role="tab" aria-selected="false" data-game="memory">
+              <span class="game-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="8" height="10" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                  <rect x="13" y="10" width="8" height="10" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M13 6h5a2 2 0 0 1 2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="game-tab-text">
+                <strong>مطابقة الذاكرة</strong>
+                <small>Memory Match</small>
+              </span>
+              <span id="resumeBadgeMemory" class="resume-pill is-hidden">قيد اللعب</span>
+            </button>
+
+            <button id="gameTabMaze" class="game-tab" type="button" role="tab" aria-selected="false" data-game="maze">
+              <span class="game-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M3 9h6v6H7M15 3v6h6M15 21v-6h-4M11 9h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="game-tab-text">
+                <strong>المتاهات الذكية</strong>
+                <small>Maze Runner</small>
+              </span>
+              <span id="resumeBadgeMaze" class="resume-pill is-hidden">قيد اللعب</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Challenge Notice Banner -->
+        <div id="customChallengeBanner" class="challenge-banner is-hidden" role="status">
+          <div class="challenge-banner-info">
+            <span class="challenge-tag">تحدّي لغز مخصص</span>
+            <strong id="customChallengeTitle">تحدي مخصص</strong>
+          </div>
+          <button id="exitCustomChallengeBtn" class="btn btn-ghost btn-sm" type="button">العودة إلى الألغاز التلقائية</button>
+        </div>
+
+        <!-- Game Control Strip -->
+        <div class="arena-toolbar">
+          <div class="toolbar-group difficulty-group">
+            <div class="segmented-control" role="group" aria-label="مستوى الصعوبة">
+              <button id="diffEasyBtn" class="diff-btn is-active" type="button" data-diff="easy">سهل</button>
+              <button id="diffMediumBtn" class="diff-btn" type="button" data-diff="medium">متوسط</button>
+              <button id="diffHardBtn" class="diff-btn" type="button" data-diff="hard">صعب</button>
+            </div>
+            <span id="gridSpecPill" class="spec-pill">شبكة 6×6 • 14 خانة</span>
+          </div>
+
+          <div class="telemetry-strip" aria-label="إحصائيات الجولة الحالية">
+            <div class="telemetry-item">
+              <span class="telemetry-label">الوقت</span>
+              <strong id="statTimer" class="telemetry-value mono">00:00</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">الحركات</span>
+              <strong id="statMoves" class="telemetry-value mono">0</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">الأخطاء</span>
+              <strong id="statMistakes" class="telemetry-value mono">0 / 5</strong>
+            </div>
+          </div>
+
+          <div class="toolbar-group action-group">
+            <button id="hintBtn" class="btn btn-secondary" type="button">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-12 0c0 1.33.47 2.48 1.5 3.5.75.76 1.23 1.52 1.41 2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>تلميح ذكي</span>
+              <span id="hintBtnCount" class="count-chip mono">3</span>
+            </button>
+            <button id="pauseBtn" class="btn btn-ghost" type="button">إيقاف مؤقت</button>
+            <button id="newGameBtn" class="btn btn-primary" type="button">لغز جديد</button>
+          </div>
+        </div>
+
+        <!-- Live Feedback Strip -->
+        <div id="gameFeedbackBanner" class="feedback-banner" role="status" aria-live="polite">
+          <span class="feedback-dot" aria-hidden="true"></span>
+          <span id="gameFeedbackText">ابدأ اللعب بالضغط على أي خلية أو بطاقة — يتم حفظ تقدمك تلقائياً.</span>
+        </div>
+
+        <!-- Primary Interactive Stage -->
+        <div id="boardStage" class="board-stage">
+          <div id="pauseOverlay" class="pause-overlay is-hidden" aria-live="polite">
+            <div class="pause-card">
+              <h2>اللعبة متوقفة مؤقتاً</h2>
+              <p>تم إخفاء اللوحة وإيقاف المؤقت للحفاظ على نزاهة التحدي.</p>
+              <button id="resumeFromPauseBtn" class="btn btn-primary" type="button">استئناف اللعب</button>
+            </div>
+          </div>
+
+          <div id="gameBoardMount" class="board-mount"></div>
+          <div id="gameSubControlsMount" class="subcontrols-mount"></div>
+        </div>
+
+        <!-- Concise Contextual Rules Bar -->
+        <div class="guide-strip">
+          <strong id="gameGuideTitle">قواعد السودوكو:</strong>
+          <span id="gameGuideText">املأ الخلايا الفارغة بحيث لا يتكرر أي رقم في الصف أو العمود أو المربع الفرعي.</span>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: CUSTOM PUZZLE CREATOR ==================== -->
+      <section id="viewCreator" class="view-section" data-view-panel="creator" aria-labelledby="creatorHeading">
+        <div class="section-header-row">
+          <div>
+            <h1 id="creatorHeading" class="page-heading">مُنشئ الألغاز المخصصة</h1>
+            <p class="page-lead">صمّم متاهتك أو لوحة السودوكو الخاصة، تحقّق برمجياً من قابليتها للحل، ثم تحدَّ أصدقاءك على نفس الجهاز.</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="نوع اللغز المخصص">
+            <button id="creatorTypeMazeBtn" class="creator-type-btn is-active" type="button" data-creator-type="maze">تصميم متاهة</button>
+            <button id="creatorTypeSudokuBtn" class="creator-type-btn" type="button" data-creator-type="sudoku">تصميم سودوكو</button>
+          </div>
+        </div>
+
+        <div class="creator-layout">
+          <div class="creator-workspace">
+            <!-- Custom Maze Builder -->
+            <div id="creatorMazePanel" class="creator-panel">
+              <div class="creator-controls-bar">
+                <label class="inline-field">
+                  <span>حجم المتاهة:</span>
+                  <select id="creatorMazeSizeSelect" class="select-input">
+                    <option value="9">9 × 9</option>
+                    <option value="13" selected>13 × 13</option>
+                    <option value="17">17 × 17</option>
+                  </select>
+                </label>
+
+                <div class="tool-palette" role="group" aria-label="أدوات رسم المتاهة">
+                  <button id="toolWallBtn" class="tool-btn is-active" type="button" data-maze-tool="wall">جدار</button>
+                  <button id="toolPathBtn" class="tool-btn" type="button" data-maze-tool="path">ممر</button>
+                  <button id="toolStartBtn" class="tool-btn" type="button" data-maze-tool="start">البداية</button>
+                  <button id="toolEndBtn" class="tool-btn" type="button" data-maze-tool="end">النهاية</button>
+                </div>
+
+                <div class="creator-quick-actions">
+                  <button id="creatorMazeSeedBtn" class="btn btn-ghost btn-sm" type="button">نموذج جاهز</button>
+                  <button id="creatorMazeClearBtn" class="btn btn-ghost btn-sm" type="button">تفريغ الممرات</button>
+                </div>
+              </div>
+              <p class="creator-hint-note">انقر أو اسحب بالماوس على الشبكة لرسم الجدران والممرات وتحديد نقطتي البداية والنهاية.</p>
+              <div id="creatorMazeGrid" class="creator-maze-mount"></div>
+            </div>
+
+            <!-- Custom Sudoku Builder -->
+            <div id="creatorSudokuPanel" class="creator-panel is-hidden">
+              <div class="creator-controls-bar">
+                <label class="inline-field">
+                  <span>حجم اللوحة:</span>
+                  <select id="creatorSudokuSizeSelect" class="select-input">
+                    <option value="6">6 × 6 (أرقام 1–6)</option>
+                    <option value="9" selected>9 × 9 (أرقام 1–9)</option>
+                  </select>
+                </label>
+                <div class="creator-quick-actions">
+                  <button id="creatorSudokuSeedBtn" class="btn btn-ghost btn-sm" type="button">توليد نموذج قابل للتعديل</button>
+                  <button id="creatorSudokuClearBtn" class="btn btn-ghost btn-sm" type="button">مسح اللوحة</button>
+                </div>
+              </div>
+              <p class="creator-hint-note">اختر خلية وأدخل المعطيات الأولية (من لوحة المفاتيح أو الأزرار أدناه) ثم تحقق من القابلية للحل.</p>
+              <div id="creatorSudokuGrid" class="creator-sudoku-mount"></div>
+              <div id="creatorSudokuPad" class="creator-pad-mount"></div>
+            </div>
+          </div>
+
+          <!-- Creator Verification & Saved Library -->
+          <aside class="creator-sidebar">
+            <div class="panel-surface">
+              <h2 class="panel-title">التحقق البرمجي والبدء</h2>
+              <label class="field-block">
+                <span>اسم التحدي</span>
+                <input id="creatorPuzzleNameInput" class="text-input" type="text" maxlength="42" placeholder="مثال: متاهة التحدي الأول">
+              </label>
+
+              <div id="creatorVerifyStatus" class="verify-status verify-idle">
+                اضغط على «تحقق من القابلية للحل» لفحص اللغز قبل حفظه أو بدء التحدي.
+              </div>
+
+              <div class="sidebar-stack-actions">
+                <button id="creatorVerifyBtn" class="btn btn-secondary btn-full" type="button">تحقق من القابلية للحل</button>
+                <button id="creatorLaunchBtn" class="btn btn-primary btn-full" type="button">حفظ وبدء التحدي على نفس الجهاز</button>
+              </div>
+            </div>
+
+            <div class="panel-surface">
+              <h2 class="panel-title">ألغازي المخصصة المحفوظة</h2>
+              <div id="savedCustomPuzzlesList" class="saved-puzzles-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: STATS & ACHIEVEMENTS ==================== -->
+      <section id="viewStats" class="view-section" data-view-panel="stats" aria-labelledby="statsHeading">
+        <div class="section-header-row">
+          <div>
+            <h1 id="statsHeading" class="page-heading">الإحصائيات والأوسمة</h1>
+            <p class="page-lead">سجل إنجازاتك، أسرع الأوقات القياسية لكل مستوى، والأوسمة الرقمية المحفوظة محلياً.</p>
+          </div>
+          <div class="stats-header-actions">
+            <button id="statsExportScorecardBtn" class="btn btn-primary" type="button">تصدير بطاقة النتيجة</button>
+            <button id="resetAllDataBtn" class="btn btn-ghost" type="button">إعادة ضبط السجل</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <span class="kpi-label">الألغاز المكتملة</span>
+            <strong id="kpiTotalCompleted" class="kpi-value mono">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">انتصارات بلا أخطاء</span>
+            <strong id="kpiTotalFlawless" class="kpi-value mono">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">أطول سلسلة انتصارات</span>
+            <strong id="kpiBestStreak" class="kpi-value mono">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">الأوسمة المفتوحة</span>
+            <strong id="kpiBadgesUnlocked" class="kpi-value mono">0 / 10</strong>
+          </div>
+        </div>
+
+        <section class="stats-block" aria-labelledby="recordsTitle">
+          <h2 id="recordsTitle" class="block-heading">الأرقام القياسية حسب اللعبة والمستوى</h2>
+          <div id="recordsGridMount" class="records-grid"></div>
+        </section>
+
+        <section class="stats-block" aria-labelledby="achievementsTitle">
+          <h2 id="achievementsTitle" class="block-heading">لوحة الإنجازات والأوسمة</h2>
+          <div id="achievementsGridMount" class="achievements-grid"></div>
+        </section>
+
+        <section class="stats-block" aria-labelledby="historyTitle">
+          <h2 id="historyTitle" class="block-heading">آخر الجولات المكتملة</h2>
+          <div id="recentHistoryMount" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>PuzzleCraft — منصة ألغاز ذهنية تعمل بالكامل داخل المتصفح (HTML5 • CSS3 • Vanilla JS • LocalStorage)</span>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: GAME RESULT ==================== -->
+  <div id="resultModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="modal-dialog">
+      <div id="resultModalBadgeIcon" class="result-emblem" aria-hidden="true"></div>
+      <h2 id="resultModalTitle" class="modal-title">أحسنت! تم حل اللغز</h2>
+      <p id="resultModalSubtitle" class="modal-subtitle"></p>
+      <div id="resultModalStats" class="result-stats-grid"></div>
+      <div id="resultModalNewAchievements" class="unlocked-badges-box is-hidden"></div>
+      <div class="modal-actions">
+        <button id="resultPlayAgainBtn" class="btn btn-primary" type="button">لغز جديد</button>
+        <button id="resultExportCardBtn" class="btn btn-secondary" type="button">بطاقة النتيجة</button>
+        <button id="resultCloseBtn" class="btn btn-ghost" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: APPEARANCE & ACCESSIBILITY ==================== -->
+  <div id="appearanceModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="appearanceTitle" class="modal-title">تخصيص المظهر وإمكانية الوصول</h2>
+        <button id="closeAppearanceBtn" class="icon-close-btn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="settings-section">
+        <span class="settings-label">الوضع اللوني</span>
+        <div class="segmented-control">
+          <button id="settingLightThemeBtn" class="theme-opt-btn is-active" type="button" data-theme-choice="light">الوضع النهاري</button>
+          <button id="settingDarkThemeBtn" class="theme-opt-btn" type="button" data-theme-choice="dark">الوضع الليلي</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <span class="settings-label">لوحة ألوان الألغاز (CSS Variables)</span>
+        <div class="palette-grid">
+          <button class="palette-swatch is-active" type="button" data-palette-choice="cobalt">
+            <span class="swatch-dots"><i style="background:#1D4ED8"></i><i style="background:#0F766E"></i></span>
+            <span>أزرق كوبالت</span>
+          </button>
+          <button class="palette-swatch" type="button" data-palette-choice="emerald">
+            <span class="swatch-dots"><i style="background:#0D6E5B"></i><i style="background:#B45309"></i></span>
+            <span>زمرد ونحاس</span>
+          </button>
+          <button class="palette-swatch" type="button" data-palette-choice="terracotta">
+            <span class="swatch-dots"><i style="background:#C2410C"></i><i style="background:#2F6F4E"></i></span>
+            <span>طين وميرمية</span>
+          </button>
+          <button class="palette-swatch" type="button" data-palette-choice="slate">
+            <span class="swatch-dots"><i style="background:#334155"></i><i style="background:#0369A1"></i></span>
+            <span>أردواز كلاسيكي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <span class="settings-label">خيارات سهولة القراءة</span>
+        <label class="toggle-row">
+          <span>تباين لوني مرتفع للخلايا والحدود</span>
+          <input id="highContrastToggle" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span>تكبير حجم الخط والأرقام</span>
+          <input id="largeTextToggle" type="checkbox">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SCORECARD EXPORT ==================== -->
+  <div id="scorecardModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="scorecardModalTitle">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-head no-print">
+        <h2 id="scorecardModalTitle" class="modal-title">تصدير بطاقة النتيجة</h2>
+        <button id="closeScorecardBtn" class="icon-close-btn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="scorecard-name-row no-print">
+        <label class="inline-field">
+          <span>اسم اللاعب على البطاقة:</span>
+          <input id="scorecardPlayerName" class="text-input" type="text" maxlength="32" placeholder="لاعب PuzzleCraft">
+        </label>
+      </div>
+
+      <div id="printableScorecard" class="printable-scorecard"></div>
+
+      <div class="modal-actions no-print">
+        <button id="copyScorecardBtn" class="btn btn-secondary" type="button">نسخ الملخص النصي</button>
+        <button id="printScorecardBtn" class="btn btn-primary" type="button">طباعة / حفظ كملف PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM RESET ==================== -->
+  <div id="confirmResetModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle">
+    <div class="modal-dialog">
+      <h2 id="confirmResetTitle" class="modal-title">تأكيد إعادة الضبط</h2>
+      <p class="modal-subtitle">سيتم مسح جميع الإحصائيات والأوسمة وسجل الجولات والألغاز المحفوظة محلياً. هل تريد المتابعة؟</p>
+      <div class="modal-actions">
+        <button id="confirmResetExecuteBtn" class="btn btn-danger" type="button">نعم، امسح السجل</button>
+        <button id="confirmResetCancelBtn" class="btn btn-ghost" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
